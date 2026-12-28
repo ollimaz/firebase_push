@@ -7,8 +7,9 @@
 .fbpush .fbpush-muted { color: var(--color-text-maxcontrast); max-width: 70ch; margin-bottom: 12px; }
 .fbpush .fbpush-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .fbpush dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0; }
-.fbpush dt { color: var(--color-text-maxcontrast); }
-.fbpush dd { margin: 0; overflow-wrap: anywhere; }
+.fbpush dt { color: var(--color-text-maxcontrast); padding: 0; width: auto; text-align: start; }
+.fbpush dd { margin: 0; padding: 0; overflow-wrap: anywhere; }
+.fbpush [role=status] { margin-top: 12px; }
 .fbpush [hidden] { display: none; }
 .fbpush .fbpush-error { color: var(--color-error-text); }
 

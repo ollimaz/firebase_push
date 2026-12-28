@@ -36,6 +36,8 @@ Du brauchst ein Firebase-Projekt und eine App, die es nutzt. Die offiziellen Nex
 	<category>integration</category>
 	<bugs>https://github.com/ollimaz/firebase_push/issues</bugs>
 	<repository>https://github.com/ollimaz/firebase_push</repository>
+	<screenshot small-thumbnail="https://raw.githubusercontent.com/ollimaz/firebase_push/main/.github/screenshots/administration-small.png">https://raw.githubusercontent.com/ollimaz/firebase_push/main/.github/screenshots/administration.png</screenshot>
+	<screenshot small-thumbnail="https://raw.githubusercontent.com/ollimaz/firebase_push/main/.github/screenshots/devices-small.png">https://raw.githubusercontent.com/ollimaz/firebase_push/main/.github/screenshots/devices.png</screenshot>
 	<dependencies>
 		<php min-version="8.1"/>
 		<database>mysql</database>
