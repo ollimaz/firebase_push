@@ -44,4 +44,10 @@ Du brauchst ein Firebase-Projekt und eine App, die es nutzt. Die offiziellen Nex
 		<lib>openssl</lib>
 		<nextcloud min-version="32" max-version="36"/>
 	</dependencies>
+	<settings>
+		<admin>OCA\FirebasePush\Settings\AdminPage</admin>
+		<admin-section>OCA\FirebasePush\Settings\Section</admin-section>
+		<personal>OCA\FirebasePush\Settings\PersonalPage</personal>
+		<personal-section>OCA\FirebasePush\Settings\Section</personal-section>
+	</settings>
 </info>

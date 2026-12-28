@@ -1,0 +1,20 @@
+/* SPDX-FileCopyrightText: 2026 Olli
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+.fbpush { max-width: 900px; }
+.fbpush h2:not(:first-child) { margin-top: 32px; }
+.fbpush .fbpush-muted { color: var(--color-text-maxcontrast); max-width: 70ch; margin-bottom: 12px; }
+.fbpush .fbpush-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.fbpush dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0; }
+.fbpush dt { color: var(--color-text-maxcontrast); }
+.fbpush dd { margin: 0; overflow-wrap: anywhere; }
+.fbpush [hidden] { display: none; }
+.fbpush .fbpush-error { color: var(--color-error-text); }
+
+.fbpush #fbpush-devices li {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+	padding: 10px 0; border-bottom: 1px solid var(--color-border);
+}
+.fbpush #fbpush-devices .fbpush-device { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.fbpush #fbpush-devices .fbpush-device span { display: block; color: var(--color-text-maxcontrast); }
