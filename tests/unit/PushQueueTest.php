@@ -133,6 +133,13 @@ class PushQueueTest extends TestCase {
 		self::assertSame([[]], $this->sent);
 	}
 
+	public function testPrioritySetWhilePreparingPassesDoNotDisturb(): void {
+		$this->manager->method('prepare')->willReturn($this->call('alice', 1000, true));
+		$this->setDoNotDisturb();
+		$this->queue->notify($this->call());
+		self::assertCount(1, $this->sent[0]);
+	}
+
 	public function testPriorityNotificationsPassDoNotDisturb(): void {
 		$this->preparesEverything();
 		$this->setDoNotDisturb();

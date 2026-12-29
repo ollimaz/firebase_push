@@ -29,7 +29,7 @@ You need a Firebase project and a mobile app that uses it. The official Nextclou
 • Die offiziellen Nextcloud-Apps funktionieren weiter wie bisher
 
 Du brauchst ein Firebase-Projekt und eine App, die es nutzt. Die offiziellen Nextcloud-Apps können diese Nachrichten nicht empfangen. Diese App steht in keiner Verbindung zu Google oder der Nextcloud GmbH.]]></description>
-	<version>0.0.1</version>
+	<version>0.0.2</version>
 	<licence>agpl</licence>
 	<author>Olli</author>
 	<namespace>FirebasePush</namespace>

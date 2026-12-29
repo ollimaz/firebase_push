@@ -149,10 +149,6 @@ class PushQueue {
 			if (!isset($devices[$userId])) {
 				continue;
 			}
-			$status = $statuses[$userId] ?? null;
-			if ($status instanceof IUserStatus && $status->getStatus() === IUserStatus::DND && !$notification->isPriorityNotification()) {
-				continue;
-			}
 			$user = $this->userManager->get($userId);
 			if ($user === null || !$user->isEnabled()) {
 				continue;
@@ -160,6 +156,11 @@ class PushQueue {
 			$language = $this->l10nFactory->getUserLanguage($user);
 			$prepared = $this->prepare($notification, $language);
 			if ($prepared === null) {
+				continue;
+			}
+			// Apps such as the two-factor notification only set the priority while preparing.
+			$status = $statuses[$userId] ?? null;
+			if ($status instanceof IUserStatus && $status->getStatus() === IUserStatus::DND && !$prepared->isPriorityNotification()) {
 				continue;
 			}
 			$text = $this->config->includesText() ? $prepared->getParsedSubject() : null;

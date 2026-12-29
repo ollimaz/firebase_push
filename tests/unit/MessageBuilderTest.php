@@ -75,6 +75,22 @@ class MessageBuilderTest extends TestCase {
 			['mention_direct', 'mention'], ['mention_all', 'mention'], ['invitation', 'other']];
 	}
 
+	#[DataProvider('priorities')]
+	public function testOnlyPriorityNotificationsOfOtherAppsAreUrgent(bool $priority, string $android, string $ios): void {
+		$n = $this->createMock(INotification::class);
+		$n->method('getApp')->willReturn('twofactor_nextcloud_notification');
+		$n->method('getObjectType')->willReturn('2fa_id');
+		$n->method('getObjectId')->willReturn('7');
+		$n->method('getDateTime')->willReturn(new \DateTime('@1000'));
+		$n->method('isPriorityNotification')->willReturn($priority);
+		self::assertSame($android, $this->builder->notification($this->device('android'), $n, 'en', null)['android']['priority']);
+		self::assertSame($ios, $this->builder->notification($this->device('ios'), $n, 'en', null)['apns']['headers']['apns-priority']);
+	}
+
+	public static function priorities(): array {
+		return [[true, 'HIGH', '10'], [false, 'NORMAL', '5']];
+	}
+
 	public function testCallsExpireQuickly(): void {
 		$message = $this->builder->notification($this->device('android'), $this->talk('call', 'call'), 'en', null);
 		self::assertSame('45s', $message['android']['ttl']);

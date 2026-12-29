@@ -2,6 +2,16 @@
 
 What is new for the people using this app. Older versions: https://github.com/ollimaz/firebase_push/releases
 
+## 0.0.2 – 2026-12-29
+
+### Changed
+
+- Notifications that Nextcloud marks as important, such as login requests, arrive at once, also if the phone is asleep.
+
+### Fixed
+
+- Login requests are no longer held back by "Do not disturb".
+
 ## 0.0.1 – 2026-12-29
 
 ### New

@@ -147,14 +147,30 @@ All data is in `data`, and every value is a string. Ignore unknown fields and un
 
 Without `text`, load the content with the login of the account:
 
-- Any notification: `GET /ocs/v2.php/apps/notifications/api/v2/notifications`, then find the entry with the same `app`, `object_type` and `object_id`
+- Any notification: `GET /ocs/v2.php/apps/notifications/api/v2/notifications`, then find the entry with the same `app`, `object_type` and `object_id`. Talk adds the message there, so its `object_id` is `9uxwskrc/2`: compare only the part before the `/`
 - Talk: the [chat API](https://nextcloud-talk.readthedocs.io/en/latest/chat/) with the token of the conversation
 
 If this fails, show a general text such as "New message".
 
+### Buttons
+
+The notifications API also returns the buttons of a notification in `actions`, for example to approve a login:
+
+| Field | Meaning |
+|---|---|
+| `label` | Text of the button in the language of the account |
+| `link` | Address to call |
+| `type` | `GET`, `POST`, `PUT` or `DELETE`: call the address with the login of the account and the header `OCS-APIRequest: true`. `WEB`: open it in the browser |
+| `primary` | `true` for the main button |
+
+- Two buttons can have the same `link` and differ only in `type`.
+- Send the login only to the server of the account, and only over HTTPS.
+- Load the notification again when a button is pressed, and only call what is still offered.
+- Require an unlocked phone. Otherwise anyone holding it could approve a login.
+
 ### Android
 
-Pushes contain data only, so `onMessageReceived` is always called and the app shows the notification itself. Talk notifications have a high priority. Android lowers the priority of apps that get such pushes and then show nothing.
+Pushes contain data only, so `onMessageReceived` is always called and the app shows the notification itself. Talk notifications and those that Nextcloud marks as important, such as login requests, have a high priority. Android lowers the priority of apps that get such pushes and then show nothing.
 
 ### iOS
 

@@ -2,6 +2,16 @@
 
 Was sich für alle ändert, die diese App nutzen. Ältere Versionen: https://github.com/ollimaz/firebase_push/releases
 
+## 0.0.2 – 2026-12-29
+
+### Geändert
+
+- Benachrichtigungen, die Nextcloud als wichtig markiert, zum Beispiel Anmeldeversuche, kommen sofort an, auch wenn das Telefon im Ruhezustand ist.
+
+### Behoben
+
+- „Nicht stören“ hält Anmeldeversuche nicht mehr zurück.
+
 ## 0.0.1 – 2026-12-29
 
 ### Neu

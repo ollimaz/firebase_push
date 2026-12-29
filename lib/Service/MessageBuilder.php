@@ -50,7 +50,7 @@ class MessageBuilder {
 			$data['text'] = mb_strimwidth($text, 0, 500, '…');
 		}
 
-		$urgent = $notification->getApp() === self::TALK;
+		$urgent = $notification->getApp() === self::TALK || $notification->isPriorityNotification();
 		return $this->message($device, $data, $urgent, $kind === 'call' ? self::CALL_TTL : self::DEFAULT_TTL,
 			$data['text'] ?? $this->genericText($kind, $language));
 	}
