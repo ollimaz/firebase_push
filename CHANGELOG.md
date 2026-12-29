@@ -2,7 +2,7 @@
 
 What is new for the people using this app. Older versions: https://github.com/ollimaz/firebase_push/releases
 
-## 0.0.1 – unreleased
+## 0.0.1 – 2026-12-29
 
 ### New
 

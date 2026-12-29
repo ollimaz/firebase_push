@@ -2,7 +2,7 @@
 
 Was sich für alle ändert, die diese App nutzen. Ältere Versionen: https://github.com/ollimaz/firebase_push/releases
 
-## 0.0.1 – noch nicht veröffentlicht
+## 0.0.1 – 2026-12-29
 
 ### Neu
 

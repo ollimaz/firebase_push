@@ -4,11 +4,11 @@
 
 *Deutsch: Leitet Nextcloud-Benachrichtigungen, vor allem aus Talk, über dein eigenes Firebase-Projekt an deine eigene App weiter. Die Oberfläche gibt es auf Deutsch und Englisch.*
 
-[Guide for mobile apps](MOBILE_INTEGRATION.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/ollimaz/firebase_push/issues)
+[In the Nextcloud App Store](https://apps.nextcloud.com/apps/firebase_push) · [All versions](https://github.com/ollimaz/firebase_push/releases) · [Guide for mobile apps](MOBILE_INTEGRATION.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/ollimaz/firebase_push/issues)
 
 ![Notifications go from Nextcloud through your Firebase project to your app, which loads names and texts directly from Nextcloud](.github/screenshots/how-it-works.png)
 
-> The app is not in the Nextcloud App Store yet. It is not affiliated with Google or Nextcloud GmbH.
+> This is a first version, tested against a simulated Firebase so far, see [Known limits](#known-limits). It is not affiliated with Google or Nextcloud GmbH.
 
 ## What the app can do
 
@@ -40,13 +40,7 @@ In the personal settings you see your own devices, send a test and remove device
 
 ## Installation
 
-1. Install the app from source:
-
-   ```bash
-   cd /path/to/nextcloud/apps
-   git clone https://github.com/ollimaz/firebase_push.git
-   occ app:enable firebase_push
-   ```
+1. In Nextcloud, open "Apps" as an administrator, search for "Firebase Push Bridge" and install it.
 
 2. In the [Google Cloud console](https://console.cloud.google.com/), check that the "Firebase Cloud Messaging API" is enabled for your project.
 3. In the [Firebase console](https://console.firebase.google.com/), open "Project settings", "Service accounts" and create a new private key. A service account that may only send messages (role "Firebase Cloud Messaging API Admin") is safer than the default account.
